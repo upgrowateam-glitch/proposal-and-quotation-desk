@@ -25,11 +25,13 @@ export function ShareModal({
   proposal,
   previewRef,
   initialTab = "whatsapp",
+  initialFormat = "pdf",
   onClose,
 }: {
   proposal: Proposal;
   previewRef: React.RefObject<HTMLDivElement | null>;
   initialTab?: "whatsapp" | "email";
+  initialFormat?: "pdf" | "png";
   onClose: () => void;
 }) {
   const [tab, setTab] = useState<"whatsapp" | "email">(initialTab);
@@ -43,7 +45,9 @@ export function ShareModal({
   const [emailMessage, setEmailMessage] = useState(
     `Hello ${proposal.customerName},\n\nPlease find attached your quotation from ${proposal.companySnapshot.companyName}.\n\nQuotation Reference: ${proposal.referenceNumber}\nTotal Amount: ${formatMoney(proposal.grandTotal, proposal.currency)}\n\nThank you,\n${proposal.companySnapshot.companyName}`
   );
-  const [attachmentType, setAttachmentType] = useState<"pdf" | "png">("pdf");
+  const [attachmentType, setAttachmentType] = useState<"pdf" | "png">(
+    initialFormat
+  );
   const [sending, setSending] = useState(false);
   const [statusMsg, setStatusMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
@@ -228,32 +232,38 @@ export function ShareModal({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <button
                   type="button"
-                  onClick={() => handleDownloadFile("pdf")}
-                  className="py-2 px-3 rounded-xl border border-[#E2E8E4] hover:bg-[#F5F7F5] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                  onClick={async () => {
+                    await handleDownloadFile("pdf");
+                    handleOpenWhatsApp();
+                  }}
+                  className="py-2.5 px-3 rounded-xl bg-[#1D6B4C] hover:bg-[#16543B] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>1. Download PDF</span>
+                  <span>Send PDF via WhatsApp</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleDownloadFile("png")}
-                  className="py-2 px-3 rounded-xl border border-[#E2E8E4] hover:bg-[#F5F7F5] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                  onClick={async () => {
+                    await handleDownloadFile("png");
+                    handleOpenWhatsApp();
+                  }}
+                  className="py-2.5 px-3 rounded-xl border border-[#1D6B4C] text-[#1D6B4C] hover:bg-[#1D6B4C]/5 text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>1. Download Image</span>
+                  <span>Send Image via WhatsApp</span>
                 </button>
               </div>
 
               <button
                 type="button"
                 onClick={handleOpenWhatsApp}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#1D6B4C] hover:bg-[#16543B] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-2 px-4 rounded-xl border border-[#E2E8E4] hover:bg-[#F5F7F5] text-[#17251F] text-xs font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <ExternalLink className="w-4 h-4" />
-                <span>2. Open WhatsApp Chat</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Open WhatsApp Chat Only (without downloading)</span>
               </button>
             </div>
           ) : (

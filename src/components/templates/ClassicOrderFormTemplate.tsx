@@ -102,7 +102,7 @@ export function ClassicOrderFormTemplate({ proposal }: { proposal: Proposal }) {
 
         {/* 4-Column Item Table */}
         <div className="flex-1 flex flex-col font-sans">
-          <table className="w-full border-collapse text-xs flex-1">
+          <table className="w-full border-collapse text-xs">
             <thead>
               <tr className="border-b-2 border-[#1F2937] bg-[#F3F4F6]">
                 <th className="py-2 px-3 text-left font-bold border-r border-[#1F2937] w-[52%]">
@@ -214,6 +214,14 @@ export function ClassicOrderFormTemplate({ proposal }: { proposal: Proposal }) {
               )}
             </tbody>
           </table>
+
+          {/* Empty vertical column filler so rows stay compact while borders reach the footer */}
+          <div className="flex-1 flex min-h-[120px]">
+            <div className="w-[52%] border-r border-[#1F2937]" />
+            <div className="w-[15%] border-r border-[#1F2937]" />
+            <div className="w-[16%] border-r border-[#1F2937]" />
+            <div className="w-[17%]" />
+          </div>
 
           {/* Bottom Terms + Total + Rupees in words */}
           <div className="border-t-2 border-[#1F2937] grid grid-cols-12">

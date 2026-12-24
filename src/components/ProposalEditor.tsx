@@ -97,7 +97,10 @@ export function ProposalEditor({
   const [mobilePane, setMobilePane] = useState<"edit" | "preview">("edit");
   const [saving, setSaving] = useState(false);
   const [exporting, setExporting] = useState(false);
-  const [shareTab, setShareTab] = useState<"whatsapp" | "email" | null>(null);
+  const [shareConfig, setShareConfig] = useState<{
+    tab: "whatsapp" | "email";
+    format: "pdf" | "png";
+  } | null>(null);
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
 
@@ -331,7 +334,7 @@ export function ProposalEditor({
 
           <button
             type="button"
-            onClick={() => setShareTab("whatsapp")}
+            onClick={() => setShareConfig({ tab: "whatsapp", format: "pdf" })}
             className="px-3 py-2 rounded-xl border border-[#E2E8E4] hover:bg-[#F5F7F5] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
@@ -340,7 +343,7 @@ export function ProposalEditor({
 
           <button
             type="button"
-            onClick={() => setShareTab("email")}
+            onClick={() => setShareConfig({ tab: "email", format: "pdf" })}
             className="px-3 py-2 rounded-xl border border-[#E2E8E4] hover:bg-[#F5F7F5] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Mail className="w-3.5 h-3.5 text-[#1D6B4C]" />
@@ -912,7 +915,7 @@ export function ProposalEditor({
 
         {/* Right: Live A4 Preview */}
         <div
-          className={`xl:col-span-7 ${
+          className={`xl:col-span-7 space-y-4 ${
             mobilePane === "edit" ? "hidden xl:block" : "block"
           }`}
         >
@@ -923,15 +926,82 @@ export function ProposalEditor({
               </div>
             </div>
           </div>
+
+          {/* Bottom Quick-Send Action Bar (WhatsApp & Gmail PDF/Image) */}
+          <div className="bg-white border border-[#E2E8E4] rounded-2xl p-4 shadow-xs space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-bold text-[#17251F]">
+                Quick Send Quotation (Choose PDF or Image)
+              </p>
+              <button
+                type="button"
+                disabled={saving}
+                onClick={handleSave}
+                className="px-4 py-2 rounded-xl bg-[#1D6B4C] hover:bg-[#16543B] text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-60 cursor-pointer"
+              >
+                <Save className="w-3.5 h-3.5" />
+                <span>
+                  {saving
+                    ? "Saving..."
+                    : isNew
+                      ? "Save Proposal"
+                      : "Update Proposal"}
+                </span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  setShareConfig({ tab: "whatsapp", format: "pdf" })
+                }
+                className="py-2.5 px-3 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/70 text-emerald-900 text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-emerald-700" />
+                <span>WhatsApp (PDF)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setShareConfig({ tab: "whatsapp", format: "png" })
+                }
+                className="py-2.5 px-3 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/70 text-emerald-900 text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-emerald-700" />
+                <span>WhatsApp (Image)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShareConfig({ tab: "email", format: "pdf" })}
+                className="py-2.5 px-3 rounded-xl border border-[#E2E8E4] bg-[#F5F7F5] hover:bg-[#E8EEEA] text-[#17251F] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#1D6B4C]" />
+                <span>Gmail / Email (PDF)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShareConfig({ tab: "email", format: "png" })}
+                className="py-2.5 px-3 rounded-xl border border-[#E2E8E4] bg-[#F5F7F5] hover:bg-[#E8EEEA] text-[#17251F] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#1D6B4C]" />
+                <span>Gmail / Email (Image)</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
-      {shareTab && (
+      {shareConfig && (
         <ShareModal
           proposal={computedProposal}
           previewRef={previewRef}
-          initialTab={shareTab}
-          onClose={() => setShareTab(null)}
+          initialTab={shareConfig.tab}
+          initialFormat={shareConfig.format}
+          onClose={() => setShareConfig(null)}
         />
       )}
     </div>
