@@ -45,6 +45,16 @@ body {
   background: #9BB0A4;
 }
 
+/* Prevent accidental number input spinner clutter */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
 /* A4 Document Preview Helpers */
 .a4-sheet {
   width: 794px;
